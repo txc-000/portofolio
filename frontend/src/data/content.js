@@ -48,6 +48,14 @@ export const profile = {
       description_id: "Mencakup: Konfigurasi dasar MikroTik RouterOS, manajemen bandwidth, perutean (routing), firewall, dan implementasi infrastruktur jaringan.",
     },
     {
+      name: "National Seminar on Informatics Engineering 2026",
+      name_id: "Seminar Nasional Teknik Informatika 2026",
+      issuer: "HMTI UDINUS",
+      year: "2026",
+      description: "Participant. Theme: Techvolution: Building Smart Ecosystems with IoT and AI Innovation.",
+      description_id: "Peserta. Tema: Techvolution: Building Smart Ecosystems with IoT and AI Innovation.",
+    },
+    {
       name: "IT Systems & Infrastructure Administration Services",
       name_id: "Layanan Administrasi Sistem dan Infrastruktur TI",
       issuer: "Google",
