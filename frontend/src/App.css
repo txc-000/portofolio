@@ -184,18 +184,18 @@
   justify-content: center;
 }
 
-:is(.hero, .contact) .btn {
+:is(.hero, .contact, .work) .btn {
   border-color: #fff;
   color: #fff;
 }
 
-:is(.hero, .contact) .btn-solid,
-:is(.hero, .contact) .btn-line:hover {
+:is(.hero, .contact, .work) .btn-solid,
+:is(.hero, .contact, .work) .btn-line:hover {
   background: #fff;
   color: var(--ink);
 }
 
-:is(.hero, .contact) .btn-solid:hover {
+:is(.hero, .contact, .work) .btn-solid:hover {
   background: transparent;
   color: #fff;
 }
@@ -369,12 +369,13 @@
 
 /* ---------- Work ---------- */
 .work {
-  overflow-x: clip; /* "2026" slides in from outside the page */
-  padding: 16vh var(--gutter) 12vh;
-  background: var(--paper);
+  padding: 16vh var(--gutter) 0;
+  background: var(--ink);
+  color: #fff;
 }
 
 .work-title {
+  margin-bottom: 6vh;
   font-size: clamp(3rem, 11vw, 11rem);
   letter-spacing: -0.045em;
 }
@@ -384,17 +385,30 @@
   color: #8a8c92;
 }
 
+/* The road runs through the gap between text and image, then bends over to the next chapter's gap */
 .chapter {
+  --gap: clamp(4rem, 8vw, 8rem);
+  --bend: 24svh;
+  --left: calc((100% - var(--gap)) * 5 / 13 + var(--gap) / 2);
+  --right: calc((100% - var(--gap)) * 8 / 13 + var(--gap) / 2);
+  --road: var(--left);
+  --next: var(--right);
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: var(--gap);
   align-items: center;
-  padding: 9vh 0;
+  padding: 2vh 0 var(--bend);
+}
+
+.chapter:last-child {
+  --bend: 0px;
+  padding-bottom: calc(16vh + 3rem);
 }
 
 .chapter-when {
   margin-bottom: 0.9rem;
-  color: var(--ink-soft);
+  color: #a9abb1;
   font-weight: 700;
 }
 
@@ -405,7 +419,7 @@
 
 .chapter-body {
   max-width: 46ch;
-  color: var(--ink-soft);
+  color: #c9cacf;
   font-size: 1.08rem;
 }
 
@@ -413,20 +427,10 @@
   margin-top: 1.5rem;
 }
 
-@media (min-width: 861px) {
-  .chapter:nth-of-type(even) {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
-  }
-
-  .chapter:nth-of-type(even) .chapter-media {
-    order: -1;
-  }
-}
-
 .chapter-media {
   overflow: clip;
   border-radius: 1.75rem;
-  background: var(--mist);
+  background: #29292d;
   transition: transform 0.7s var(--out);
 }
 
@@ -439,14 +443,116 @@
   transform: scale(1.025);
 }
 
+.road,
+.road-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 
+.road-line {
+  color: #2f2f34;
+}
 
-@media (max-width: 860px) {
-  .chapter {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 6vh 0;
+.road-lit {
+  color: #fff;
+}
+
+.road-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: var(--bend);
+  left: calc(var(--road) - 3px);
+  width: 6px;
+  background: currentColor;
+}
+
+.road-line svg {
+  position: absolute;
+  bottom: 0;
+  left: var(--left);
+  width: calc((100% - var(--gap)) * 3 / 13);
+  height: var(--bend);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+.chapter:last-child .road-line svg {
+  display: none;
+}
+
+.road-stop {
+  position: absolute;
+  top: calc((100% - var(--bend) + 2vh) / 2);
+  left: var(--road);
+  width: 26px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 6px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px #fff;
+}
+
+.road-cursor {
+  position: absolute;
+  left: var(--road);
+  width: 40px;
+  opacity: 0; /* only shown while it travels */
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 861px) {
+  .chapter:nth-of-type(even) {
+    --road: var(--right);
+    --next: var(--left);
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
   }
 
+  .chapter:nth-of-type(even) .chapter-media {
+    order: 1;
+  }
+
+  .chapter:nth-of-type(even) .chapter-text {
+    order: 2;
+  }
+
+  .chapter:nth-of-type(even) .road-line svg {
+    scale: -1 1;
+  }
+}
+
+/* Small screens: one straight road along the left edge */
+@media (max-width: 860px) {
+  .chapter {
+    --bend: 0px;
+    --road: 8px;
+    --next: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding: 2vh 0 6vh 2.6rem;
+  }
+
+  .road-line svg {
+    display: none;
+  }
+
+  .road-stop {
+    top: calc(2vh + 0.85rem);
+    width: 20px;
+    border-width: 5px;
+    box-shadow: 0 0 0 4px #fff;
+  }
+
+  .road-cursor {
+    width: 28px;
+  }
 }
 
 /* ---------- Toolkit ---------- */
@@ -851,40 +957,36 @@
     .journey-glyph { transform-origin: 50% 100%; animation-name: pop; }
     .journey-system { transform-origin: 50% 50%; animation-name: pop; }
 
-    .work-title span {
-      animation: year-in var(--out) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-
-    /* Chapters tilt in from their own side and settle */
+    /* Work: the road is drawn down to a line 62% down the screen, and the cursor rides its tip */
     .chapter {
-      --side: 1;
       view-timeline: --chapter;
     }
 
-    .chapter:nth-of-type(even) {
-      --side: -1;
-    }
-
-    .chapter-text {
-      animation: text-rise ease-out both;
+    .road-lit {
+      animation: draw-down linear both;
       animation-timeline: --chapter;
-      animation-range: entry 10% entry 80%;
+      animation-range: cover 38svh cover calc(100% - 62svh);
     }
 
+    .road-cursor {
+      /* 1ms: the build turns a missing duration in a list into 0s, which ends the ride at once */
+      animation: ride-down 1ms linear, turn 1ms cubic-bezier(0.5, 0, 0.5, 1) both;
+      animation-timeline: --chapter;
+      animation-range: cover 38svh cover calc(100% - 62svh), cover calc(100% - 62svh - var(--bend)) cover calc(100% - 62svh);
+    }
+
+    .road-stop {
+      animation: stop-on linear both;
+      animation-timeline: view();
+      animation-range: cover 33svh cover 42svh;
+    }
+
+    .chapter-text,
     .chapter-media {
-      animation: tilt-in ease-out both;
-      animation-timeline: --chapter;
-      animation-range: entry 0% cover 42%;
+      animation: arrive ease-out both;
+      animation-timeline: view();
+      animation-range: cover 0svh cover 26svh;
     }
-
-    .chapter-media img {
-      animation: image-settle linear both;
-      animation-timeline: --chapter;
-      animation-range: cover 0% cover 48%;
-    }
-
 
     .tools li {
       animation: tool-in ease-out both;
@@ -925,17 +1027,16 @@
   from { opacity: 0; scale: 0.3; rotate: -14deg; }
   70% { opacity: 1; scale: 1.08; rotate: 2deg; }
 }
-@keyframes year-in { from { translate: 45vw 0; rotate: 10deg; } }
-@keyframes text-rise { from { opacity: 0; translate: 0 5rem; } }
-
-@keyframes tilt-in {
-  from {
-    translate: calc(var(--side) * 9vw) 7rem;
-    rotate: calc(var(--side) * 9deg);
-    scale: 0.78;
-  }
+@keyframes draw-down {
+  from { clip-path: inset(0 -1rem 100%); }
+  to { clip-path: inset(0 -1rem 0); }
 }
-
-@keyframes image-settle { from { scale: 1.18; } to { scale: 1; } }
+@keyframes ride-down {
+  from { top: 0; opacity: 1; }
+  to { top: 100%; opacity: 1; }
+}
+@keyframes turn { from { left: var(--road); } to { left: var(--next); } }
+@keyframes stop-on { from { background: var(--ink); box-shadow: 0 0 0 5px #2f2f34; scale: 0.7; } }
+@keyframes arrive { from { opacity: 0.35; translate: 0 2rem; } }
 @keyframes tool-in { from { opacity: 0.1; translate: 0 2.5rem; scale: 0.8; } }
 @keyframes closing { from { scale: 0.7; rotate: 4deg; } }
