@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/documents/CV_FaidzulUmam_2026.pdf", "destination": "/#resume", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
