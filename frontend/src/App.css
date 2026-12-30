@@ -119,7 +119,7 @@
   position: relative;
   height: 100%;
   max-width: none;
-  mask: linear-gradient(to left, transparent, #000 26%), linear-gradient(to top, transparent 4%, #000 46%);
+  mask: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to top, transparent 4%, #000 46%);
   mask-composite: intersect;
 }
 
