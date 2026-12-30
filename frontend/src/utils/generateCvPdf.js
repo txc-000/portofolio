@@ -98,6 +98,7 @@ export function generateCvPdf({ profile, experiences, lang }) {
     profile.location,
     profile.phone,
     profile.email,
+    profile.website,
     ...(profile.social_links ? Object.values(profile.social_links) : []),
   ].filter(Boolean);
   if (contactItems.length > 0) {

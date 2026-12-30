@@ -13,6 +13,7 @@ export default function Resume({ profile, experiences, t: text, lang }) {
     profile.location,
     profile.phone,
     profile.email,
+    profile.website,
     ...(profile.social_links ? Object.values(profile.social_links) : []),
   ].filter(Boolean);
 

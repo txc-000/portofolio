@@ -30,6 +30,11 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // The browser looks for the #section before React has drawn it.
+  useEffect(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   function switchLang() {
     const next = lang === "en" ? "id" : "en";
     setLang(next);

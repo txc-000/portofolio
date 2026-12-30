@@ -8,6 +8,7 @@ export const profile = {
   email: "umamfaidzul@gmail.com",
   location: "Semarang, Indonesia",
   phone: "0812-2878-2538",
+  website: "https://faidzulumam.xyz",
   social_links: {
     github: "https://github.com/txc-000",
     linkedin: "https://www.linkedin.com/in/faidzul-umam",
