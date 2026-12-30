@@ -1,12 +1,13 @@
 import BioText from "../components/BioText";
-import Reveal from "../components/Reveal";
 import { RESUME_LABELS, groupExperiencesByType } from "../utils/resumeI18n";
 import { generateCvPdf } from "../utils/generateCvPdf";
 
-export default function Resume({ profile, experiences }) {
+export default function Resume({ profile, experiences, t: text, lang }) {
   if (!profile) return null;
 
-  const t = RESUME_LABELS.en;
+  const t = RESUME_LABELS[lang];
+  // The Indonesian version of a field, when there is one
+  const pick = (item, field) => (lang === "id" && item[`${field}_id`]) || item[field];
 
   const contactItems = [
     profile.location,
@@ -16,28 +17,29 @@ export default function Resume({ profile, experiences }) {
   ].filter(Boolean);
 
   return (
-    <section id="resume" className="page-section">
-      <Reveal className="resume-toolbar">
+    <section id="resume" className="resume">
+      <h2 className="resume-title">{text.short}</h2>
+      <div className="resume-toolbar">
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-solid"
           onClick={() => generateCvPdf({ profile, experiences, lang: "en" })}
         >
-          ⬇ Download CV (EN)
+          {text.download} (EN)
         </button>
         <button
           type="button"
-          className="btn btn-outline"
+          className="btn btn-line"
           onClick={() => generateCvPdf({ profile, experiences, lang: "id" })}
         >
-          ⬇ Download CV (ID)
+          {text.download} (ID)
         </button>
-      </Reveal>
+      </div>
 
-      <Reveal as="article" className="resume-sheet glass-panel" delay={80}>
+      <article className="resume-sheet">
         <header className="resume-head">
-          <h1>{profile.name}</h1>
-          <h2>{profile.title}</h2>
+          <h3>{profile.name}</h3>
+          <p className="resume-role">{profile.title}</p>
           {contactItems.length > 0 && (
             <p className="resume-contact">{contactItems.join("  ·  ")}</p>
           )}
@@ -45,7 +47,7 @@ export default function Resume({ profile, experiences }) {
 
         <section className="resume-section">
           <h2>{t.profile}</h2>
-          <BioText text={profile.bio} />
+          <BioText text={pick(profile, "bio")} />
         </section>
 
         {(profile.skills?.length > 0 || profile.tools?.length > 0) && (
@@ -72,7 +74,7 @@ export default function Resume({ profile, experiences }) {
                     </h3>
                     <span className="resume-period">{exp.period}</span>
                   </div>
-                  <p>{exp.cv_description ?? exp.description}</p>
+                  <p>{pick(exp, "cv_description")}</p>
                   {exp.link && (
                     <a href={exp.link} target="_blank" rel="noreferrer">
                       {exp.link}
@@ -89,11 +91,11 @@ export default function Resume({ profile, experiences }) {
             {profile.education.map((edu, index) => (
               <div key={index} className="resume-entry">
                 <div className="resume-entry-header">
-                  <h3>{edu.degree}</h3>
+                  <h3>{pick(edu, "degree")}</h3>
                   <span className="resume-period">{edu.period}</span>
                 </div>
                 <p>{edu.institution}</p>
-                {edu.details?.map((detail, i) => (
+                {pick(edu, "details")?.map((detail, i) => (
                   <p key={i}>{detail}</p>
                 ))}
               </div>
@@ -107,15 +109,15 @@ export default function Resume({ profile, experiences }) {
             {profile.certifications.map((cert, index) => (
               <div key={index} className="resume-entry">
                 <div className="resume-entry-header">
-                  <h3>{cert.name} — {cert.issuer}</h3>
+                  <h3>{pick(cert, "name")} — {cert.issuer}</h3>
                   <span className="resume-period">{cert.year}</span>
                 </div>
-                <p>{cert.description}</p>
+                <p>{pick(cert, "description")}</p>
               </div>
             ))}
           </section>
         )}
-      </Reveal>
+      </article>
     </section>
   );
 }

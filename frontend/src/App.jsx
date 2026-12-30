@@ -1,34 +1,57 @@
-import StarField from "./components/StarField";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Project from "./pages/Project";
+import { Gate } from "./components/Carving";
+import Hero from "./pages/Hero";
+import Origin from "./pages/Origin";
+import Work from "./pages/Work";
+import Toolkit from "./pages/Toolkit";
 import Resume from "./pages/Resume";
-import { usePortfolioData } from "./hooks/usePortfolioData";
+import Contact from "./pages/Contact";
+import { profile, experiences } from "./data/content";
+import { TEXT } from "./data/text";
 import "./App.css";
 
-const SECTIONS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "resume", label: "Resume" },
-];
+// The visitor's earlier choice, otherwise the language of their browser.
+function initialLang() {
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved in TEXT) return saved;
+  } catch {
+    // storage can be blocked; the browser language still works
+  }
+  return navigator.language.startsWith("id") ? "id" : "en";
+}
 
 export default function App() {
-  const { profile, experiences, portfolios } = usePortfolioData();
+  const [lang, setLang] = useState(initialLang);
+  const t = TEXT[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  function switchLang() {
+    const next = lang === "en" ? "id" : "en";
+    setLang(next);
+    try {
+      localStorage.setItem("lang", next);
+    } catch {
+      // not remembered, but the page still switches
+    }
+  }
 
   return (
-    <div className="app-shell">
-      <StarField />
-      <Navbar sections={SECTIONS} brand={profile?.name} ready />
-      <main className="app-main">
-        <Home profile={profile} portfolios={portfolios} experiences={experiences} />
-        <About profile={profile} experiences={experiences} />
-        <Project portfolios={portfolios} />
-        <Resume profile={profile} experiences={experiences} />
+    <>
+      <Gate />
+      <Navbar t={t} lang={lang} onSwitch={switchLang} />
+      <main>
+        <Hero profile={profile} t={t} />
+        <Origin t={t} />
+        <Work t={t} lang={lang} />
+        <Toolkit profile={profile} t={t} lang={lang} />
+        <Resume profile={profile} experiences={experiences} t={t} lang={lang} />
       </main>
-      <Footer />
-    </div>
+      <Contact profile={profile} t={t} />
+    </>
   );
 }

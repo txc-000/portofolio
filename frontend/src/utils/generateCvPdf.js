@@ -35,7 +35,7 @@ function createWriter(doc) {
   }
 
   function sectionTitle(text) {
-    ensureSpace(12);
+    ensureSpace(8 + LINE_HEIGHT * 3); // the title stays with its first entry
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11.5);
     doc.setTextColor(...INK);
@@ -47,7 +47,7 @@ function createWriter(doc) {
   }
 
   function entryHeader(title, period) {
-    ensureSpace(LINE_HEIGHT + 1);
+    ensureSpace(LINE_HEIGHT * 3);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
     doc.setTextColor(...INK);
@@ -133,6 +133,9 @@ export function generateCvPdf({ profile, experiences, lang }) {
 
   // Education
   if (profile.education?.length > 0) {
+    // Keep the section on one page: title, then per entry a header, the school and its details
+    const lines = profile.education.reduce((sum, edu) => sum + 2 + (edu.details?.length ?? 0), 0);
+    w.ensureSpace(8 + lines * (LINE_HEIGHT + 1));
     w.sectionTitle(t.education);
     for (const edu of profile.education) {
       w.entryHeader(lang === "id" ? edu.degree_id ?? edu.degree : edu.degree, edu.period);
