@@ -95,22 +95,23 @@
 
 /* ---------- Hero: a studio portrait in the dark ---------- */
 .hero {
+  --face: 72%; /* where the face sits, from the left */
   position: relative;
   isolation: isolate;
   height: 100svh;
   min-height: 560px;
   overflow: clip;
-  background: radial-gradient(62svh 58svh at 50% 40%, #a3a5ab, #5e6066 38%, #26262a 74%, var(--ink));
+  background: radial-gradient(62svh 58svh at var(--face) 40%, #a3a5ab, #5e6066 38%, #26262a 74%, var(--ink));
   color: #fff;
 }
 
 .hero-figure {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: var(--face);
   height: 86svh;
   aspect-ratio: 0.6685;
-  margin-left: calc(86svh * -0.31); /* centres the face, which is left of the middle of the photo */
+  margin-left: calc(86svh * -0.31); /* puts the face, which is left of the middle of the photo, on --face */
 }
 
 /* The photo is cropped at one shoulder and at the chest: both melt into the dark */
@@ -163,20 +164,19 @@
 .hero-intro,
 .hero-actions {
   position: absolute;
-  bottom: calc(5.5svh + min(15.6vw, 44svh) + 3svh);
+  left: var(--gutter);
+  bottom: calc(5.5svh + min(15.6vw, 44svh) + 5svh);
 }
 
 .hero-intro {
-  left: var(--gutter);
-  max-width: 19rem;
-  font-size: 1.1rem;
+  max-width: 24rem;
+  margin-bottom: 5.2rem; /* clears the buttons below it */
+  font-size: 1.35rem;
   font-weight: 500;
 }
 
 .hero-actions {
-  right: var(--gutter);
   display: flex;
-  flex-direction: column;
   gap: 0.7rem;
 }
 
@@ -202,7 +202,8 @@
 
 @media (max-width: 860px) {
   .hero {
-    background: radial-gradient(90vw 38svh at 50% 34%, #a3a5ab, #5e6066 38%, #26262a 74%, var(--ink));
+    --face: 64%;
+    background: radial-gradient(90vw 38svh at var(--face) 34%, #a3a5ab, #5e6066 38%, #26262a 74%, var(--ink));
   }
 
   .hero-figure {
@@ -221,14 +222,13 @@
     right: var(--gutter);
     bottom: auto;
     max-width: none;
+    margin: 0;
     font-size: 1rem;
   }
 
   .hero-actions {
     right: var(--gutter);
     bottom: 2.2rem;
-    left: var(--gutter);
-    flex-direction: row;
   }
 
   .hero-actions .btn {
