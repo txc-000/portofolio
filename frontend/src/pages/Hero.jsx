@@ -28,7 +28,9 @@ export default function Hero({ profile, t }) {
           ))}
         </span>
       </h1>
-      <p className="hero-intro">{t.intro}</p>
+      <p className="hero-intro">
+        {t.intro} <strong>{t.status}</strong>
+      </p>
       <div className="hero-actions">
         <a href="#about" className="btn btn-solid">{t.readStory}</a>
         <a href="#resume" className="btn btn-line">{t.getResume}</a>

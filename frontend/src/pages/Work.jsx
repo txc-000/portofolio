@@ -20,6 +20,48 @@ function Road() {
   );
 }
 
+function Split({ split, t }) {
+  return (
+    <table>
+      <caption>{t.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.size}</th>
+          {split.sizes.map((size) => <th key={size} scope="col">{size}</th>)}
+          <th scope="col">{t.total}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {split.pairs.map((pairs, i) => (
+          <tr key={t.rows[i]}>
+            <th scope="row">{t.rows[i]}</th>
+            {pairs.map((n, j) => <td key={split.sizes[j]}>{n}</td>)}
+            <td>{pairs.reduce((a, b) => a + b)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+// The problem behind a project, opened by clicking its question.
+function How({ how, split, t }) {
+  return (
+    <details className="how">
+      <summary>{how.question}</summary>
+      <dl>
+        {how.answers.map((answer, i) => (
+          <div key={t.answers[i]}>
+            <dt>{t.answers[i]}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+      {split && <Split split={split} t={t.split} />}
+    </details>
+  );
+}
+
 export default function Work({ t, lang }) {
   return (
     <section id="projects" className="work">
@@ -33,6 +75,7 @@ export default function Work({ t, lang }) {
             <p className="chapter-when">{chapter[lang].when}</p>
             <h3>{chapter[lang].title}</h3>
             <p className="chapter-body">{chapter[lang].text}</p>
+            {chapter[lang].how && <How how={chapter[lang].how} split={chapter.split} t={t} />}
             {chapter.link && (
               <a href={chapter.link.url} target="_blank" rel="noreferrer" className="btn btn-line">
                 {chapter.link.label}

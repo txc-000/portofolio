@@ -423,6 +423,102 @@
   font-size: 1.08rem;
 }
 
+.how {
+  max-width: 46ch;
+  margin-top: 1.5rem;
+  border-block: 1px solid #45464c;
+}
+
+.how summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  list-style: none;
+  font: 700 1.15rem/1.35 var(--display);
+  cursor: pointer;
+}
+
+.how summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a cross */
+.how summary::before {
+  content: "";
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--ink) 0 0) center / 0.9rem 2px no-repeat,
+    linear-gradient(var(--ink) 0 0) center / 2px 0.9rem no-repeat,
+    #fff;
+  transition: rotate 0.4s var(--out);
+}
+
+.how[open] summary::before {
+  rotate: 45deg;
+}
+
+.how::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.how:not([open])::details-content {
+  block-size: 0;
+}
+
+.how dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0.4rem 0 1.5rem;
+  color: #c9cacf;
+}
+
+.how dt {
+  color: #fff;
+  font-weight: 700;
+}
+
+.how dd {
+  margin: 0;
+}
+
+.how table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.how caption {
+  margin-bottom: 0.7rem;
+  color: #a9abb1;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.how :is(th, td) {
+  padding: 0.55rem 0.1rem;
+  border-top: 1px solid #45464c;
+  font-size: 0.95rem;
+}
+
+.how td {
+  font-weight: 700;
+}
+
+.how tr > :first-child {
+  text-align: left;
+}
+
+.how tr > :last-child {
+  background: #29292d;
+}
+
 .chapter .btn {
   margin-top: 1.5rem;
 }
@@ -509,6 +605,13 @@
 }
 
 @media (min-width: 861px) {
+  /* The picture stays beside an opened explanation */
+  .chapter:has(.how[open]) .chapter-media {
+    position: sticky;
+    top: 14vh;
+    align-self: start;
+  }
+
   .chapter:nth-of-type(even) {
     --road: var(--right);
     --next: var(--left);
@@ -731,6 +834,10 @@
 
 /* ---------- Entrance (plays once on load) and pointer depth ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  .how::details-content {
+    transition: block-size 0.45s var(--out), content-visibility 0.45s allow-discrete;
+  }
+
   .gate {
     display: flex;
     animation: gate-gone 0s 2.5s both;

@@ -5,7 +5,7 @@ export default function Contact({ profile, t }) {
   return (
     <footer id="contact" className="contact">
       <h2>{t.next}</h2>
-      <p>{t.invite}</p>
+      <p>{t.status} {t.invite}</p>
       <div className="contact-links">
         <a href={`mailto:${profile.email}`} className="btn btn-solid">
           <IconMail /> {profile.email}

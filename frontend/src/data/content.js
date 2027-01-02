@@ -1,8 +1,8 @@
 export const profile = {
   name: "Faidzul Umam",
   title: "Fullstack Web Developer",
-  bio: "Fullstack Developer who loves building modern web apps end-to-end — from interactive frontends to stable server infrastructure.\n\nBackground in Informatics Engineering from UDINUS, with hands-on experience using React.js and Laravel for more complex projects.\n\nAlso interested in network architecture and high-availability servers using Linux and Nginx.",
-  bio_id: "Fullstack Developer yang senang membangun aplikasi web modern secara end-to-end — mulai dari frontend yang interaktif hingga infrastruktur server yang stabil.\n\nBerlatar belakang Teknik Informatika dari UDINUS, dengan pengalaman langsung menggunakan React.js dan Laravel untuk proyek-proyek yang lebih kompleks.\n\nJuga tertarik pada arsitektur jaringan dan server high-availability menggunakan Linux dan Nginx.",
+  bio: "Fullstack Developer who loves building modern web apps end-to-end — from interactive frontends to stable server infrastructure.\n\nBackground in Informatics Engineering from UDINUS, with hands-on experience using React.js and Laravel for more complex projects.\n\nAlso interested in network architecture and high-availability servers using Linux and Nginx.\n\nOpen to full-time, internship, and freelance work.",
+  bio_id: "Fullstack Developer yang senang membangun aplikasi web modern secara end-to-end — mulai dari frontend yang interaktif hingga infrastruktur server yang stabil.\n\nBerlatar belakang Teknik Informatika dari UDINUS, dengan pengalaman langsung menggunakan React.js dan Laravel untuk proyek-proyek yang lebih kompleks.\n\nJuga tertarik pada arsitektur jaringan dan server high-availability menggunakan Linux dan Nginx.\n\nTerbuka untuk kerja tetap, magang, dan freelance.",
   about: "I grew up in Jepara, a small coastal town in Central Java best known for its wood carving craftsmanship — funny enough, I ended up building things with code instead of a chisel.\n\nI'm currently in my 7th semester of Informatics Engineering at Universitas Dian Nuswantoro (UDINUS) in Semarang, closing in on graduation. What started as curiosity about how websites actually work turned into shipping full production systems — POS platforms, ERP dashboards, inventory tools — well before I finished my degree.\n\nI care about the parts of development most people skip past: making sure a warehouse system actually reflects how stock really moves on the ground, or that a network stays reliable when it matters. That mix of practical problem-solving and technical depth is what keeps me building.",
   photo_url: "/images/profile.jpg",
   email: "umamfaidzul@gmail.com",
@@ -30,11 +30,11 @@ export const profile = {
       institution: "Universitas Dian Nuswantoro (UDINUS)",
       period: "Aug 2023 – Present",
       details: [
-        "Currently in my 7th semester.",
+        "Currently in my 7th semester, thesis defence expected February 2027.",
         "Focused on Software Development, Web Architecture, and Network Infrastructure.",
       ],
       details_id: [
-        "Saat ini menempuh semester 7.",
+        "Saat ini menempuh semester 7, sidang skripsi diperkirakan Februari 2027.",
         "Fokus pada Pengembangan Perangkat Lunak, Arsitektur Web, dan Infrastruktur Jaringan.",
       ],
     },
@@ -140,8 +140,8 @@ export const experiences = [
     period: "Aug 2026 – Present",
     description: "Designed & built a web-based POS and warehouse management system for a shoe/sandal wholesale business, with 4 user roles (Owner, Sales, Cashier, Warehouse) and separate workflows per role | Designed and implemented a proportional stock-splitting algorithm for partial-box sales (half/third/quarter box) that guarantees every sales package still gets a fair, even spread of all sizes — replacing the conventional size-range splitting approach | Built an analytics dashboard (sales trends, monthly contribution, per-category summaries) with interactive data visualization | Implemented a 2-level product category structure (segment × type) and a dynamic pricing system per market/customer | Built rule-based stock recommendations driven by sales history and seasonal month factors | Covered the business rules with 150+ automated tests | Full-stack: REST API (Laravel) + SPA (React), with role-based and session-based authentication (Sanctum).",
     description_id: "Merancang & membangun sistem POS dan manajemen gudang berbasis web untuk bisnis grosir sepatu/sandal, dengan 4 peran pengguna (Owner, Sales, Kasir, Gudang) dan alur kerja terpisah untuk masing-masing peran | Merancang dan mengimplementasikan algoritma pembagian stok proporsional untuk penjualan per-dus tidak penuh (setengah/sepertiga/seperempat dus) yang menjamin setiap paket penjualan tetap mendapat sebaran ukuran yang adil dan merata — menggantikan pendekatan pembagian berdasarkan rentang ukuran konvensional | Membangun dashboard analitik (tren penjualan, kontribusi bulanan, ringkasan per kategori) dengan visualisasi data interaktif | Mengimplementasikan struktur kategori produk 2 level (segmen × jenis) dan sistem harga dinamis per pasar/pelanggan | Membangun rekomendasi stok berbasis aturan dari riwayat penjualan dan faktor bulan ramai | Menguji aturan bisnis dengan 150+ automated test | Full-stack: REST API (Laravel) + SPA (React), dengan autentikasi berbasis role dan session (Sanctum).",
-    cv_description: "Web-based POS and warehouse management system for a footwear wholesaler, built with Laravel (REST API), React (SPA), and MySQL. Includes 4 user roles, rule-based stock recommendations, and 150+ automated tests.",
-    cv_description_id: "Sistem POS dan manajemen gudang berbasis web untuk grosir alas kaki, dibangun dengan Laravel (REST API), React (SPA), dan MySQL. Mencakup 4 peran pengguna, rekomendasi stok berbasis aturan, dan 150+ automated test.",
+    cv_description: "Web-based POS and warehouse management system for a footwear wholesaler, built with Laravel (REST API), React (SPA), and MySQL. Splits partial boxes so every package keeps all sizes. Includes 4 user roles, rule-based stock recommendations, and 150+ automated tests.",
+    cv_description_id: "Sistem POS dan manajemen gudang berbasis web untuk grosir alas kaki, dibangun dengan Laravel (REST API), React (SPA), dan MySQL. Membagi dus tidak penuh agar tiap paket tetap berisi semua ukuran. Mencakup 4 peran pengguna, rekomendasi stok berbasis aturan, dan 150+ automated test.",
     link: null,
   },
   {
